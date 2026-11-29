@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Interactive Photo Gallery</title>
+  <style>
+    div {
+      text-align: center;
+    }
+
+    #image {
+      height: 400px;
+      width: 60%;
+      margin: 0 auto;
+      border: 1px solid black;
+      background-image: url('');
+      background-size: cover;
+      background-position: center;
+    }
+
+    img {
+      height: 100px;
+      width: 150px;
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="gallery">
+
+  <div id="image">Hover over an image below to display here.</div>
+
+  <img class="preview" alt="Mountain lake at sunrise" onmouseover="upDate(this)" onmouseout="undo()"
+       src="https://picsum.photos/id/1015/900/600">
+
+  <img class="preview" alt="Misty forest road" onmouseover="upDate(this)" onmouseout="undo()"
+       src="https://picsum.photos/id/1018/900/600">
+
+  <img class="preview" alt="Rocky coastline at dusk" onmouseover="upDate(this)" onmouseout="undo()"
+       src="https://picsum.photos/id/1016/900/600">
+
+  <img class="preview" alt="Snowy mountain peaks" onmouseover="upDate(this)" onmouseout="undo()"
+       src="https://picsum.photos/id/1036/900/600">
+
+</div>
+
+<script>
+function upDate(previewPic) {
+  document.getElementById('image').innerHTML = previewPic.alt;
+  document.getElementById('image').style.backgroundImage = "url('" + previewPic.src + "')";
+}
+
+function undo() {
+  document.getElementById('image').innerHTML = "Hover over an image below to display here.";
+  document.getElementById('image').style.backgroundImage = "url('')";
+}
+</script>
+
+</body>
+</html>
